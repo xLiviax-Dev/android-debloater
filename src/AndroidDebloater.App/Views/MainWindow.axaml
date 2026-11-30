@@ -27,6 +27,7 @@
         </Style>
     </Window.Styles>
 
+    <Grid>
     <DockPanel>
         <!-- Header -->
         <Border DockPanel.Dock="Top"
@@ -260,43 +261,6 @@
                     </StackPanel>
                 </Border>
 
-                <!-- Confirmation before a package action (dry run, S-08) -->
-                <Border Classes="card"
-                        Padding="20"
-                        IsVisible="{Binding IsActionConfirmVisible}">
-                    <StackPanel Spacing="10">
-                        <TextBlock Text="{Binding ActionConfirmTitle}"
-                                   FontSize="16"
-                                   FontWeight="SemiBold" />
-                        <TextBlock Text="{Binding ActionConfirmDevice}"
-                                   FontWeight="SemiBold"
-                                   TextWrapping="Wrap" />
-                        <TextBlock Text="{Binding ActionConfirmBody}"
-                                   FontFamily="Consolas,monospace"
-                                   FontSize="12"
-                                   TextWrapping="Wrap" />
-                        <TextBlock Text="{Binding ActionConfirmWarnings}"
-                                   IsVisible="{Binding HasActionConfirmWarnings}"
-                                   Foreground="#B45309"
-                                   TextWrapping="Wrap" />
-                        <StackPanel Spacing="4" IsVisible="{Binding ActionConfirmRequiresTyping}">
-                            <TextBlock Text="{Binding ActionConfirmTypeLabel}" />
-                            <TextBox Text="{Binding ActionConfirmTypedName, Mode=TwoWay}"
-                                     PlaceholderText="{Binding ActionConfirmTypePlaceholder}"
-                                     FontFamily="Consolas,monospace" />
-                        </StackPanel>
-                        <TextBlock Text="{Binding ActionConfirmNote}"
-                                   TextWrapping="Wrap"
-                                   Opacity="0.7" />
-                        <StackPanel Orientation="Horizontal" Spacing="8">
-                            <Button Content="{Binding ActionConfirmYes}"
-                                    Command="{Binding ConfirmActionCommand}"
-                                    Classes="accent" />
-                            <Button Content="{Binding ActionConfirmCancel}"
-                                    Command="{Binding CancelActionCommand}" />
-                        </StackPanel>
-                    </StackPanel>
-                </Border>
             </StackPanel>
 
             <!-- Packages -->
@@ -501,4 +465,54 @@
             </Border>
         </Grid>
     </DockPanel>
+
+    <!-- Modal: Bestaetigung vor einer Paketaktion (S-08). Liegt ueber dem
+         Fenster, damit die Knoepfe auch bei vielen Paketen (Sammelaktion) immer
+         erreichbar bleiben und die Liste bei Bedarf scrollt. -->
+    <Border Background="#66000000"
+            IsVisible="{Binding IsActionConfirmVisible}">
+        <Border Classes="card"
+                MaxWidth="760"
+                Margin="24"
+                Padding="20"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center">
+            <StackPanel Spacing="10">
+                <TextBlock Text="{Binding ActionConfirmTitle}"
+                           FontSize="16"
+                           FontWeight="SemiBold" />
+                <TextBlock Text="{Binding ActionConfirmDevice}"
+                           FontWeight="SemiBold"
+                           TextWrapping="Wrap" />
+                <ScrollViewer MaxHeight="360"
+                              VerticalScrollBarVisibility="Auto">
+                    <TextBlock Text="{Binding ActionConfirmBody}"
+                               FontFamily="Consolas,monospace"
+                               FontSize="12"
+                               TextWrapping="Wrap" />
+                </ScrollViewer>
+                <TextBlock Text="{Binding ActionConfirmWarnings}"
+                           IsVisible="{Binding HasActionConfirmWarnings}"
+                           Foreground="#B45309"
+                           TextWrapping="Wrap" />
+                <StackPanel Spacing="4" IsVisible="{Binding ActionConfirmRequiresTyping}">
+                    <TextBlock Text="{Binding ActionConfirmTypeLabel}" />
+                    <TextBox Text="{Binding ActionConfirmTypedName, Mode=TwoWay}"
+                             PlaceholderText="{Binding ActionConfirmTypePlaceholder}"
+                             FontFamily="Consolas,monospace" />
+                </StackPanel>
+                <TextBlock Text="{Binding ActionConfirmNote}"
+                           TextWrapping="Wrap"
+                           Opacity="0.7" />
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button Content="{Binding ActionConfirmYes}"
+                            Command="{Binding ConfirmActionCommand}"
+                            Classes="accent" />
+                    <Button Content="{Binding ActionConfirmCancel}"
+                            Command="{Binding CancelActionCommand}" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Border>
+    </Grid>
 </Window>

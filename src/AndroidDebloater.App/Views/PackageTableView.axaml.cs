@@ -23,6 +23,13 @@ public partial class PackageTableView : UserControl
     public PackageTableView()
     {
         InitializeComponent();
+
+        // Doppelklick irgendwo in einer Zeile schaltet die Markierung um. Der
+        // Handler wird von Hand angehaengt (handledEventsToo), weil die
+        // eingebaute Zeilenauswahl den Klick der Zeile bereits als "behandelt"
+        // markiert, bevor er die Tabelle erreicht - ein normaler XAML-Handler
+        // wuerde dann nicht mehr aufgerufen.
+        AddHandler(PointerPressedEvent, OnRowPointerPressed, RoutingStrategies.Bubble, handledEventsToo: true);
     }
 
     /// <summary>
@@ -66,17 +73,20 @@ public partial class PackageTableView : UserControl
     }
 
     /// <summary>
-    /// Klick irgendwo in einer Zeile schaltet die Markierung (Kontrollkästchen)
-    /// dieser App um - so muss man für eine Sammelaktion nicht genau das kleine
-    /// Kästchen treffen. Klicks auf ein Bedienelement innerhalb der Zeile
-    /// (Kontrollkästchen, Icon- oder Aktions-Knopf) gehören diesem Element und
-    /// werden hier nicht angefasst.
+    /// Doppelklick irgendwo in einer Zeile schaltet die Markierung
+    /// (Kontrollkästchen) dieser App um - so muss man für eine Sammelaktion nicht
+    /// genau das kleine Kästchen treffen. Einfacher Klick bleibt der normalen
+    /// Zeilenauswahl vorbehalten; Doppelklicks auf ein Bedienelement innerhalb
+    /// der Zeile (Kontrollkästchen, Icon- oder Aktions-Knopf) gehören diesem
+    /// Element und werden hier nicht angefasst.
     /// </summary>
     private void OnRowPointerPressed(object? sender, PointerPressedEventArgs e)
     {
-        if (DataContext is not MainViewModel viewModel
-            || e.Source is not Visual source
-            || !e.GetCurrentPoint(source).Properties.IsLeftButtonPressed)
+        // Nur der zweite Klick eines Doppelklicks schaltet um.
+        if (e.ClickCount != 2
+            || !e.GetCurrentPoint(null).Properties.IsLeftButtonPressed
+            || DataContext is not MainViewModel viewModel
+            || e.Source is not Visual source)
         {
             return;
         }
@@ -97,6 +107,7 @@ public partial class PackageTableView : UserControl
 
         package.IsSelected = !package.IsSelected;
         viewModel.NotifySelectionChanged();
+        e.Handled = true;
     }
 
     /// <summary>
