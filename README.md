@@ -1,3 +1,5 @@
+**English** | [Deutsch](README.de.md)
+
 <img width="1495" height="1324" alt="Unbenannt" src="https://github.com/user-attachments/assets/09294857-e030-4798-8666-6e1ab78429a0" />
 
 
