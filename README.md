@@ -1,6 +1,10 @@
 **English** | [Deutsch](README.de.md)
 
-<img width="1495" height="1324" alt="Unbenannt" src="https://github.com/user-attachments/assets/09294857-e030-4798-8666-6e1ab78429a0" />
+![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg) ![Platform: Windows 10/11](https://img.shields.io/badge/Platform-Windows%2010%2F11-0078D6?logo=windows&logoColor=white) ![Latest release](https://img.shields.io/github/v/release/xLiviax-Dev/android-debloater) ![Downloads](https://img.shields.io/github/downloads/xLiviax-Dev/android-debloater/total)
+
+<img width="1000" alt="Android Debloater main window" src="assets/screenshot.png" />
+
+*The main window: the ADB and device cards on top, the package list below.*
 
 
 
@@ -10,6 +14,8 @@ A Windows desktop app that helps you clean up an
 Android device over ADB, **without root**. It lists the installed apps and
 helps you remove or disable unwanted preinstalled software (bloatware) in a
 way that is transparent and reversible.
+
+> **Requirements:** Windows 10 / 11 (64-bit) · an Android device with USB debugging enabled · ADB (downloaded automatically on first start)
 
 ## Download
 
