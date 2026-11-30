@@ -66,6 +66,40 @@ public partial class PackageTableView : UserControl
     }
 
     /// <summary>
+    /// Klick irgendwo in einer Zeile schaltet die Markierung (Kontrollkästchen)
+    /// dieser App um - so muss man für eine Sammelaktion nicht genau das kleine
+    /// Kästchen treffen. Klicks auf ein Bedienelement innerhalb der Zeile
+    /// (Kontrollkästchen, Icon- oder Aktions-Knopf) gehören diesem Element und
+    /// werden hier nicht angefasst.
+    /// </summary>
+    private void OnRowPointerPressed(object? sender, PointerPressedEventArgs e)
+    {
+        if (DataContext is not MainViewModel viewModel
+            || e.Source is not Visual source
+            || !e.GetCurrentPoint(source).Properties.IsLeftButtonPressed)
+        {
+            return;
+        }
+
+        var ancestors = source.GetSelfAndVisualAncestors().ToList();
+
+        // Das Kontrollkästchen selbst ist ein Button (via ToggleButton) und
+        // erledigt seinen Klick allein; ebenso die Icon- und Aktions-Knöpfe.
+        if (ancestors.OfType<Button>().Any())
+        {
+            return;
+        }
+
+        if (ancestors.OfType<TableViewRow>().FirstOrDefault()?.DataContext is not AndroidPackage package)
+        {
+            return;
+        }
+
+        package.IsSelected = !package.IsSelected;
+        viewModel.NotifySelectionChanged();
+    }
+
+    /// <summary>
     /// Rechtsklick auf eine Zeile öffnet dasselbe Aktionsmenü wie die Spalte.
     /// Die Tabelle selbst kennt keine Zeilenselektion, daher wird die Zeile
     /// über den Treffer (Source) ermittelt.

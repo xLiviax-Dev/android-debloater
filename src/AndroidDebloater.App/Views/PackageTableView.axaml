@@ -27,6 +27,7 @@
 
     <TableView ItemsSource="{Binding FilteredPackages}"
                CanUserResizeColumns="True"
+               PointerPressed="OnRowPointerPressed"
                ContextRequested="OnRowContextRequested">
         <TableView.Columns>
             <TableViewColumn Header="{x:Static loc:Strings.ColumnSelect}" Width="Auto">
