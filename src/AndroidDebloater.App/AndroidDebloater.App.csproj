@@ -4,6 +4,9 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- Programmversion (About-Dialog, EXE-Eigenschaften, Installer).
+         Der Release-Build ueberschreibt sie mit -p:Version=<Version>. -->
+    <Version>1.1.0</Version>
     <!-- Icon der EXE (Taskleiste, Startmenue, Verknuepfung, Installer).
          Quelle: make-icon.ps1 im Wurzelordner. -->
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
