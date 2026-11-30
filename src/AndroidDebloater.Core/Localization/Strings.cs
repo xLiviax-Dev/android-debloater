@@ -203,6 +203,7 @@ public static class Strings
     public static string SettingsSavedStatus => Get(nameof(SettingsSavedStatus));
     public static string SettingsLanguageLabel => Get(nameof(SettingsLanguageLabel));
     public static string SettingsLanguageHint => Get(nameof(SettingsLanguageHint));
+    public static string LanguageAuto => Get(nameof(LanguageAuto));
     public static string SettingsWhitelistLabel => Get(nameof(SettingsWhitelistLabel));
     public static string SettingsWhitelistHint => Get(nameof(SettingsWhitelistHint));
     public static string SettingsWhitelistPlaceholder => Get(nameof(SettingsWhitelistPlaceholder));

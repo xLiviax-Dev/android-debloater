@@ -26,6 +26,8 @@ UninstallDisplayIcon={app}\AndroidDebloater.exe
 LicenseFile={#SourceDir}\LICENSE
 OutputDir={#OutputDir}
 OutputBaseFilename=AndroidDebloater-Setup-{#AppVersion}
+; Icon fuer Setup-EXE und Deinstallations-Eintrag (Quelle: make-icon.ps1).
+SetupIconFile=..\src\AndroidDebloater.App\Assets\app.ico
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern

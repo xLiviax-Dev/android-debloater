@@ -9,7 +9,7 @@
         mc:Ignorable="d" d:DesignWidth="1000" d:DesignHeight="860"
         x:Class="AndroidDebloater.App.Views.MainWindow"
         x:DataType="vm:MainViewModel"
-        Icon="/Assets/avalonia-logo.ico"
+        Icon="/Assets/app.ico"
         Width="1000" Height="860"
         MinWidth="860" MinHeight="640"
         Title="{Binding Title}">

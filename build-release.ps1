@@ -67,8 +67,14 @@ if ($WithAdb) {
 }
 
 Step 'Alten Release-Ordner leeren'
-if (Test-Path $releaseDir) { Remove-Item $releaseDir -Recurse -Force }
-New-Item -ItemType Directory -Path $publishDir, $portableDir, $installerDir | Out-Null
+if (Test-Path $releaseDir) {
+    # Bestmoeglich leeren: ein einzelner, von einem anderen Programm gesperrter
+    # Unterordner (Datei-Watcher/Explorer) darf den Release-Build nicht abbrechen.
+    Get-ChildItem -LiteralPath $releaseDir -Force | ForEach-Object {
+        Remove-Item -LiteralPath $_.FullName -Recurse -Force -ErrorAction SilentlyContinue
+    }
+}
+New-Item -ItemType Directory -Force -Path $publishDir, $portableDir, $installerDir | Out-Null
 
 Step 'Release bauen (self-contained, eine EXE)'
 & $dotnet publish $project -c Release -r win-x64 --self-contained true `
@@ -82,13 +88,14 @@ if ($LASTEXITCODE -ne 0) { throw 'dotnet publish ist fehlgeschlagen.' }
 Step 'Portable-Ordner zusammenstellen'
 Copy-Item (Join-Path $publishDir 'AndroidDebloater.App.exe') (Join-Path $portableDir 'AndroidDebloater.exe')
 Copy-Item (Join-Path $root 'USER-GUIDE.md') $portableDir
+Copy-Item (Join-Path $root 'USER-GUIDE.de.md') $portableDir
 Copy-Item (Join-Path $root 'LICENSE') $portableDir
 if ($WithAdb) {
     Copy-Item $PlatformTools (Join-Path $portableDir 'platform-tools') -Recurse
 }
 
 Step 'ZIP erzeugen'
-Compress-Archive -Path $portableDir -DestinationPath $zipPath -CompressionLevel Optimal
+Compress-Archive -Path $portableDir -DestinationPath $zipPath -CompressionLevel Optimal -Force
 
 if (-not $SkipInstaller) {
     Step 'Installer erzeugen (Inno Setup)'
@@ -115,7 +122,7 @@ if (-not $SkipInstaller) {
     }
 }
 
-Remove-Item $publishDir -Recurse -Force
+Remove-Item $publishDir -Recurse -Force -ErrorAction SilentlyContinue
 
 Step 'Fertig'
 Get-ChildItem $zipPath, (Join-Path $installerDir '*.exe') -ErrorAction SilentlyContinue |

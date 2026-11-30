@@ -12,7 +12,7 @@ using CommunityToolkit.Mvvm.Input;
 
 namespace AndroidDebloater.App.ViewModels;
 
-/// <summary>Eine wählbare Anzeigesprache (Auswahl vorbereitet, M8).</summary>
+/// <summary>Eine wählbare Anzeigesprache der Oberfläche (M8).</summary>
 public sealed record LanguageOption(string Code, string DisplayName);
 
 /// <summary>
@@ -22,8 +22,6 @@ public sealed record LanguageOption(string Code, string DisplayName);
 /// </summary>
 public partial class SettingsViewModel : ViewModelBase
 {
-    private static readonly LanguageOption EnglishLanguage = new(AppSettings.DefaultLanguage, "English");
-
     private readonly AppSettings _settings;
 
     /// <summary>Für den Designer (liest die echten Einstellungen).</summary>
@@ -37,12 +35,20 @@ public partial class SettingsViewModel : ViewModelBase
     {
         _settings = settings ?? throw new ArgumentNullException(nameof(settings));
 
+        // Die eigene Sprache steht jeweils in der eigenen Sprache (Endonym).
+        LanguageOptions = new[]
+        {
+            new LanguageOption(AppSettings.AutoLanguage, Strings.LanguageAuto),
+            new LanguageOption("en", "English"),
+            new LanguageOption("de", "Deutsch"),
+        };
+
         WhitelistEntries = new ObservableCollection<string>(
             settings.EffectiveWhitelist.OrderBy(entry => entry, StringComparer.Ordinal));
 
         SelectedLanguage = LanguageOptions.FirstOrDefault(option =>
             string.Equals(option.Code, settings.Language, StringComparison.OrdinalIgnoreCase))
-            ?? EnglishLanguage;
+            ?? LanguageOptions[0];
 
         AdbPath = settings.AdbPath ?? string.Empty;
         IsExpertModeOn = ProtectionLists.ExpertModeEnabled;
@@ -58,8 +64,8 @@ public partial class SettingsViewModel : ViewModelBase
     public string LanguageLabel => Strings.SettingsLanguageLabel;
     public string LanguageHint => Strings.SettingsLanguageHint;
 
-    /// <summary>Wählbare Sprachen; derzeit nur Englisch (Auswahl vorbereitet).</summary>
-    public IReadOnlyList<LanguageOption> LanguageOptions { get; } = new[] { EnglishLanguage };
+    /// <summary>Wählbare Sprachen: Automatisch (Windows), Englisch, Deutsch.</summary>
+    public IReadOnlyList<LanguageOption> LanguageOptions { get; }
 
     public string WhitelistLabel => Strings.SettingsWhitelistLabel;
     public string WhitelistHint => Strings.SettingsWhitelistHint;
@@ -91,7 +97,7 @@ public partial class SettingsViewModel : ViewModelBase
     public string ExpertAckText => Strings.SettingsExpertAck;
 
     [ObservableProperty]
-    private LanguageOption _selectedLanguage = EnglishLanguage;
+    private LanguageOption _selectedLanguage = new(AppSettings.AutoLanguage, "Auto");
 
     [ObservableProperty]
     private ObservableCollection<string> _whitelistEntries = new();

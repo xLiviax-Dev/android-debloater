@@ -4,13 +4,18 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- Icon der EXE (Taskleiste, Startmenue, Verknuepfung, Installer).
+         Quelle: make-icon.ps1 im Wurzelordner. -->
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>
     <AvaloniaResource Include="Assets\**" />
     <!-- Die oeffentliche Anleitung wird gebuendelt (M11): eine einzige Quelle
-         der Wahrheit, direkt aus dem Wurzelordner, ohne Kopie. -->
+         der Wahrheit, direkt aus dem Wurzelordner, ohne Kopie. Englisch und
+         Deutsch; die Hilfe waehlt sie nach der Anzeigesprache. -->
     <AvaloniaResource Include="..\..\USER-GUIDE.md" Link="Assets\USER-GUIDE.md" />
+    <AvaloniaResource Include="..\..\USER-GUIDE.de.md" Link="Assets\USER-GUIDE.de.md" />
   </ItemGroup>
 
   <ItemGroup>

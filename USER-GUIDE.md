@@ -235,8 +235,9 @@ path is shown in the status bar.
 
 Open the settings with the **Settings** button in the top-right corner.
 
-- **Language** — only English is available in this version; additional
-  languages are prepared.
+- **Language** — *Auto (Windows)*, *English* or *Deutsch*. With *Auto* the app
+  follows the Windows language (German, otherwise English). The new language
+  applies **after restarting the app**.
 - **Whitelist** — the list of protected packages. Add, remove or restore the
   default entries. Packages on this list are never changed.
 - **ADB path** — enter the full path to `adb`, or to its `platform-tools`

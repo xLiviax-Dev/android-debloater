@@ -538,7 +538,10 @@
     <value>Language</value>
   </data>
   <data name="SettingsLanguageHint" xml:space="preserve">
-    <value>Only English is available in this version; more languages are prepared.</value>
+    <value>The new language applies after restarting the app.</value>
+  </data>
+  <data name="LanguageAuto" xml:space="preserve">
+    <value>Auto (Windows)</value>
   </data>
   <data name="SettingsWhitelistLabel" xml:space="preserve">
     <value>Whitelist - protected packages</value>

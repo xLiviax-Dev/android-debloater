@@ -9,8 +9,13 @@ namespace AndroidDebloater.Core.Models;
 /// </summary>
 public sealed class AppSettings
 {
-    /// <summary>Sprachkennung der Oberfläche; derzeit ist nur Englisch verfügbar.</summary>
-    public const string DefaultLanguage = "en";
+    /// <summary>
+    /// Sprachkennung "auto": der Windows-Sprache folgen (Deutsch, sonst Englisch).
+    /// </summary>
+    public const string AutoLanguage = "auto";
+
+    /// <summary>Standard-Anzeigesprache: der Windows-Sprache folgen.</summary>
+    public const string DefaultLanguage = AutoLanguage;
 
     /// <summary>
     /// Experten-Mode (S-20): macht CRITICAL-Pakete bewusst bearbeitbar.
@@ -19,7 +24,10 @@ public sealed class AppSettings
     /// </summary>
     public bool ExpertMode { get; set; }
 
-    /// <summary>Anzeigesprache (Auswahl vorbereitet; aktuell nur "en").</summary>
+    /// <summary>
+    /// Anzeigesprache: "auto" (Windows folgen), "en" oder "de". Ein Wechsel
+    /// greift erst nach einem Neustart der App.
+    /// </summary>
     public string Language { get; set; } = DefaultLanguage;
 
     /// <summary>

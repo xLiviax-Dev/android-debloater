@@ -1,0 +1,699 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppTitle" xml:space="preserve">
+    <value>Android Debloater</value>
+  </data>
+  <data name="ShellHint" xml:space="preserve">
+    <value>Verbinde ein Android-Gerät über ADB, um zu beginnen.</value>
+  </data>
+  <data name="StatusReady" xml:space="preserve">
+    <value>Bereit.</value>
+  </data>
+  <data name="StatusChecking" xml:space="preserve">
+    <value>Suche nach ADB...</value>
+  </data>
+  <data name="StatusAdbReady" xml:space="preserve">
+    <value>ADB ist bereit.</value>
+  </data>
+  <data name="StatusAdbReadyFormat" xml:space="preserve">
+    <value>ADB {0} ist bereit.</value>
+  </data>
+  <data name="StatusAdbMissing" xml:space="preserve">
+    <value>Auf diesem System wurde kein ADB gefunden.</value>
+  </data>
+  <data name="StatusAdbInstalledFormat" xml:space="preserve">
+    <value>ADB {0} installiert.</value>
+  </data>
+  <data name="StatusErrorFormat" xml:space="preserve">
+    <value>Fehler: {0}</value>
+  </data>
+  <data name="AdbCardTitle" xml:space="preserve">
+    <value>ADB</value>
+  </data>
+  <data name="AdbVersionFormat" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+  <data name="AdbPathFormat" xml:space="preserve">
+    <value>Pfad: {0}</value>
+  </data>
+  <data name="AdbSourceFormat" xml:space="preserve">
+    <value>Quelle: {0}</value>
+  </data>
+  <data name="AdbCheckButton" xml:space="preserve">
+    <value>Erneut prüfen</value>
+  </data>
+  <data name="AdbDownloadButton" xml:space="preserve">
+    <value>ADB herunterladen...</value>
+  </data>
+  <data name="AdbAssistantBody" xml:space="preserve">
+    <value>ADB (Android Debug Bridge) wird gebraucht, um mit deinem Gerät zu kommunizieren. Android Debloater kann die offiziellen Platform-Tools von Google herunterladen, die SHA-1-Prüfsumme kontrollieren und sie in dein Benutzerprofil installieren.</value>
+  </data>
+  <data name="AdbConfirmTitle" xml:space="preserve">
+    <value>Android Platform-Tools herunterladen?</value>
+  </data>
+  <data name="AdbConfirmVersion" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="AdbConfirmFile" xml:space="preserve">
+    <value>Datei</value>
+  </data>
+  <data name="AdbConfirmSize" xml:space="preserve">
+    <value>Größe</value>
+  </data>
+  <data name="AdbConfirmSha1" xml:space="preserve">
+    <value>SHA-1</value>
+  </data>
+  <data name="AdbConfirmTarget" xml:space="preserve">
+    <value>Wird installiert nach:</value>
+  </data>
+  <data name="AdbConfirmNote" xml:space="preserve">
+    <value>Die Dateien werden von Google (dl.google.com) geladen. Google veröffentlicht für dieses Archiv keine SHA-256-Prüfsumme. Deshalb wird die offizielle SHA-1-Prüfsumme aus Googles SDK-Manifest kontrolliert, bevor die Dateien entpackt werden.</value>
+  </data>
+  <data name="AdbConfirmYes" xml:space="preserve">
+    <value>Herunterladen und installieren</value>
+  </data>
+  <data name="AdbConfirmCancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="AdbStageReadingManifest" xml:space="preserve">
+    <value>Lese Version und Prüfsumme aus Googles Manifest...</value>
+  </data>
+  <data name="AdbStageDownloadingFormat" xml:space="preserve">
+    <value>Lade {0} von {1} herunter...</value>
+  </data>
+  <data name="AdbStageDownloadingUnknownFormat" xml:space="preserve">
+    <value>Lade {0} herunter...</value>
+  </data>
+  <data name="AdbStageVerifying" xml:space="preserve">
+    <value>Prüfe SHA-1-Prüfsumme...</value>
+  </data>
+  <data name="AdbStageExtracting" xml:space="preserve">
+    <value>Entpacke...</value>
+  </data>
+  <data name="AdbStageVerifyingInstall" xml:space="preserve">
+    <value>Prüfe die Installation (adb --version)...</value>
+  </data>
+  <data name="AdbInstalledFormat" xml:space="preserve">
+    <value>ADB {0} wurde erfolgreich installiert.</value>
+  </data>
+  <data name="AdbErrorFormat" xml:space="preserve">
+    <value>ADB-Einrichtung fehlgeschlagen: {0}</value>
+  </data>
+  <data name="AdbSourcePortable" xml:space="preserve">
+    <value>portabel (neben der Anwendung)</value>
+  </data>
+  <data name="AdbSourceEnvironment" xml:space="preserve">
+    <value>Umgebungsvariable</value>
+  </data>
+  <data name="AdbSourcePath" xml:space="preserve">
+    <value>System-PATH</value>
+  </data>
+  <data name="AdbSourceCommon" xml:space="preserve">
+    <value>übliche SDK-Position</value>
+  </data>
+  <data name="AdbSourceWinget" xml:space="preserve">
+    <value>winget-Paket</value>
+  </data>
+  <data name="AdbSourceAppManaged" xml:space="preserve">
+    <value>von Android Debloater heruntergeladen</value>
+  </data>
+  <data name="ValueUnknown" xml:space="preserve">
+    <value>—</value>
+  </data>
+  <data name="KindSystem" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="KindUser" xml:space="preserve">
+    <value>Benutzer</value>
+  </data>
+  <data name="StatusActive" xml:space="preserve">
+    <value>Aktiv</value>
+  </data>
+  <data name="StatusDisabled" xml:space="preserve">
+    <value>Deaktiviert</value>
+  </data>
+  <data name="StatusHidden" xml:space="preserve">
+    <value>Ausgeblendet</value>
+  </data>
+  <data name="StatusSuspended" xml:space="preserve">
+    <value>Angehalten</value>
+  </data>
+  <data name="StatusRemoved" xml:space="preserve">
+    <value>Entfernt</value>
+  </data>
+  <data name="DeviceCardTitle" xml:space="preserve">
+    <value>Gerät</value>
+  </data>
+  <data name="DeviceNoneConnected" xml:space="preserve">
+    <value>Kein Gerät verbunden. Verbinde ein Gerät per USB und aktiviere das USB-Debugging.</value>
+  </data>
+  <data name="DeviceUnauthorized" xml:space="preserve">
+    <value>Dieses Gerät ist nicht autorisiert. Bestätige die USB-Debugging-Abfrage auf dem Gerät.</value>
+  </data>
+  <data name="DeviceOffline" xml:space="preserve">
+    <value>Dieses Gerät ist offline. Verbinde es erneut und versuche es noch einmal.</value>
+  </data>
+  <data name="DeviceRefreshButton" xml:space="preserve">
+    <value>Aktualisieren</value>
+  </data>
+  <data name="DeviceSerialFormat" xml:space="preserve">
+    <value>Seriennummer: {0}</value>
+  </data>
+  <data name="DeviceModelFormat" xml:space="preserve">
+    <value>Modell: {0}</value>
+  </data>
+  <data name="DeviceAndroidFormat" xml:space="preserve">
+    <value>Android {0} (SDK {1})</value>
+  </data>
+  <data name="DeviceAndroidNoSdkFormat" xml:space="preserve">
+    <value>Android {0}</value>
+  </data>
+  <data name="DeviceBuildFormat" xml:space="preserve">
+    <value>Build: {0}</value>
+  </data>
+  <data name="PackageCardTitle" xml:space="preserve">
+    <value>Pakete</value>
+  </data>
+  <data name="PackageSearchPlaceholder" xml:space="preserve">
+    <value>Nach Name oder Paket suchen...</value>
+  </data>
+  <data name="PackageTabAll" xml:space="preserve">
+    <value>Alle</value>
+  </data>
+  <data name="PackageTabUser" xml:space="preserve">
+    <value>Nutzer-Apps &amp; Spiele</value>
+  </data>
+  <data name="PackageTabSystemApp" xml:space="preserve">
+    <value>System-Apps &amp; Spiele</value>
+  </data>
+  <data name="PackageTabSystemService" xml:space="preserve">
+    <value>Systemdienste</value>
+  </data>
+  <data name="PackageTabDisabled" xml:space="preserve">
+    <value>Deaktiviert</value>
+  </data>
+  <data name="PackageTabRemoved" xml:space="preserve">
+    <value>Entfernt</value>
+  </data>
+  <data name="PackageFilterAll" xml:space="preserve">
+    <value>Alle</value>
+  </data>
+  <data name="PackageFilterApps" xml:space="preserve">
+    <value>Apps</value>
+  </data>
+  <data name="PackageFilterGames" xml:space="preserve">
+    <value>Spiele</value>
+  </data>
+  <data name="PackageFilterPrivileged" xml:space="preserve">
+    <value>Privilegiert</value>
+  </data>
+  <data name="PackageReloadButton" xml:space="preserve">
+    <value>Neu laden</value>
+  </data>
+  <data name="PackageCountFormat" xml:space="preserve">
+    <value>{0} Pakete</value>
+  </data>
+  <data name="PackageCountFilteredFormat" xml:space="preserve">
+    <value>{0} von {1} Paketen</value>
+  </data>
+  <data name="ColumnPackage" xml:space="preserve">
+    <value>Paket</value>
+  </data>
+  <data name="ColumnIcon" xml:space="preserve">
+    <value>Symbol</value>
+  </data>
+  <data name="PackageLoadIconHint" xml:space="preserve">
+    <value>Symbol und App-Namen vom Gerät laden</value>
+  </data>
+  <data name="ColumnKind" xml:space="preserve">
+    <value>Typ</value>
+  </data>
+  <data name="ColumnStatus" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="ColumnSize" xml:space="preserve">
+    <value>Größe</value>
+  </data>
+  <data name="ColumnInstalled" xml:space="preserve">
+    <value>Installiert am</value>
+  </data>
+  <data name="ColumnInstaller" xml:space="preserve">
+    <value>Installer</value>
+  </data>
+  <data name="ColumnVersion" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="ScanStageListing" xml:space="preserve">
+    <value>Lese Paketliste...</value>
+  </data>
+  <data name="ScanStageLauncher" xml:space="preserve">
+    <value>Erkenne App-Starter...</value>
+  </data>
+  <data name="ScanStageGames" xml:space="preserve">
+    <value>Erkenne Spiele...</value>
+  </data>
+  <data name="ScanStageDetails" xml:space="preserve">
+    <value>Lese Paketdetails...</value>
+  </data>
+  <data name="ScanStageSizes" xml:space="preserve">
+    <value>Lese Speichergrößen...</value>
+  </data>
+  <data name="ScanStageCompletedFormat" xml:space="preserve">
+    <value>Scan abgeschlossen: {0} Pakete.</value>
+  </data>
+  <data name="StatusNoDevice" xml:space="preserve">
+    <value>Kein Gerät verbunden.</value>
+  </data>
+  <data name="StatusDeviceSelectedFormat" xml:space="preserve">
+    <value>Gerät {0} ausgewählt.</value>
+  </data>
+  <data name="StatusScanErrorFormat" xml:space="preserve">
+    <value>Paket-Scan fehlgeschlagen: {0}</value>
+  </data>
+  <data name="StatusIconErrorFormat" xml:space="preserve">
+    <value>Das Laden des Symbols ist fehlgeschlagen: {0}</value>
+  </data>
+  <data name="StatusIconLoadingFormat" xml:space="preserve">
+    <value>Lade Symbole und App-Namen... {0}/{1}</value>
+  </data>
+  <data name="SafetySafe" xml:space="preserve">
+    <value>Sicher</value>
+  </data>
+  <data name="SafetyCaution" xml:space="preserve">
+    <value>Vorsicht</value>
+  </data>
+  <data name="SafetyCritical" xml:space="preserve">
+    <value>Kritisch</value>
+  </data>
+  <data name="ColumnSafety" xml:space="preserve">
+    <value>Sicherheit</value>
+  </data>
+  <data name="ColumnBloat" xml:space="preserve">
+    <value>Bloat</value>
+  </data>
+  <data name="PackageFilterBloatware" xml:space="preserve">
+    <value>Bloatware</value>
+  </data>
+  <data name="ReasonWhitelist" xml:space="preserve">
+    <value>Auf der Schutzliste (Whitelist)</value>
+  </data>
+  <data name="ReasonCritical" xml:space="preserve">
+    <value>Kritisches Systempaket (gesperrt)</value>
+  </data>
+  <data name="ReasonUserInstalled" xml:space="preserve">
+    <value>Vom Benutzer installiert</value>
+  </data>
+  <data name="ReasonUserInstalledViaFormat" xml:space="preserve">
+    <value>Vom Benutzer über {0} installiert</value>
+  </data>
+  <data name="ReasonSystemImage" xml:space="preserve">
+    <value>Teil des System-Images (Hersteller/Google)</value>
+  </data>
+  <data name="ReasonOemPreload" xml:space="preserve">
+    <value>Vorinstallierte Drittanbieter-App (OEM-Preload)</value>
+  </data>
+  <data name="ReasonPlayAutoInstall" xml:space="preserve">
+    <value>Per Play-Store-Auto-Installation aufgespielt</value>
+  </data>
+  <data name="ReasonStrongPatternFormat" xml:space="preserve">
+    <value>Namensmuster „{0}“ (typisch für Bloatware)</value>
+  </data>
+  <data name="ReasonWeakPatternFormat" xml:space="preserve">
+    <value>Namensmuster „{0}“ (schwaches Signal)</value>
+  </data>
+  <data name="ReasonKnownPromo" xml:space="preserve">
+    <value>Bekannte Werbe-/Preload-App</value>
+  </data>
+  <data name="ReasonSystemInternal" xml:space="preserve">
+    <value>System-/Konfigurationspaket</value>
+  </data>
+  <data name="ActionAbortedNoteFormat" xml:space="preserve">
+    <value>Die Aktion konnte nicht ausgeführt werden: {0}</value>
+  </data>
+  <data name="ActionFallbackNote" xml:space="preserve">
+    <value>Das Entfernen wurde abgelehnt; das Paket wurde stattdessen für den Benutzer deaktiviert.</value>
+  </data>
+  <data name="ActionFailedNoteFormat" xml:space="preserve">
+    <value>Befehl fehlgeschlagen: {0}</value>
+  </data>
+  <data name="ActionUnconfirmedNote" xml:space="preserve">
+    <value>Der Befehl wurde ausgeführt, der neue Zustand konnte aber nicht bestätigt werden.</value>
+  </data>
+  <data name="ActionUnknownNote" xml:space="preserve">
+    <value>Der neue Zustand konnte nicht zurückgelesen werden.</value>
+  </data>
+  <data name="ColumnAction" xml:space="preserve">
+    <value>Aktion</value>
+  </data>
+  <data name="ActionMenuButton" xml:space="preserve">
+    <value>Aktion ▾</value>
+  </data>
+  <data name="ActionRemove" xml:space="preserve">
+    <value>Entfernen</value>
+  </data>
+  <data name="ActionDisable" xml:space="preserve">
+    <value>Deaktivieren</value>
+  </data>
+  <data name="ActionUninstallPermanent" xml:space="preserve">
+    <value>Deinstallieren (endgültig)</value>
+  </data>
+  <data name="ActionUninstallKeepData" xml:space="preserve">
+    <value>Deinstallieren (Daten behalten)</value>
+  </data>
+  <data name="ActionPurgeData" xml:space="preserve">
+    <value>Daten löschen</value>
+  </data>
+  <data name="ActionRestore" xml:space="preserve">
+    <value>Wiederherstellen</value>
+  </data>
+  <data name="ActionEnable" xml:space="preserve">
+    <value>Aktivieren</value>
+  </data>
+  <data name="ActionConfirmTitle" xml:space="preserve">
+    <value>Aktion bestätigen</value>
+  </data>
+  <data name="ActionConfirmPackage" xml:space="preserve">
+    <value>Paket</value>
+  </data>
+  <data name="ActionConfirmAction" xml:space="preserve">
+    <value>Aktion</value>
+  </data>
+  <data name="ActionConfirmCommand" xml:space="preserve">
+    <value>Befehl</value>
+  </data>
+  <data name="ActionConfirmUndo" xml:space="preserve">
+    <value>Rückgängig</value>
+  </data>
+  <data name="ActionConfirmNote" xml:space="preserve">
+    <value>Der folgende Befehl wird genau so an das Gerät gesendet. Mit dem Rückgängig-Befehl lässt er sich jederzeit umkehren.</value>
+  </data>
+  <data name="ActionConfirmYes" xml:space="preserve">
+    <value>Aktion ausführen</value>
+  </data>
+  <data name="ActionConfirmCancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="StatusActionNotPossible" xml:space="preserve">
+    <value>Dieses Paket kann nicht geändert werden (geschützt, kritisch oder bereits im gewünschten Zustand).</value>
+  </data>
+  <data name="StatusActionRunningFormat" xml:space="preserve">
+    <value>Führe Aktion für {0} aus...</value>
+  </data>
+  <data name="StatusActionDoneFormat" xml:space="preserve">
+    <value>Aktion für {0} abgeschlossen.</value>
+  </data>
+  <data name="StatusActionFailedFormat" xml:space="preserve">
+    <value>Aktion fehlgeschlagen: {0}</value>
+  </data>
+  <data name="ActionConfirmDeviceFormat" xml:space="preserve">
+    <value>Zielgerät: {0}</value>
+  </data>
+  <data name="ActionConfirmStorageWarning" xml:space="preserve">
+    <value>Hinweis: Das Entfernen einer System-App gibt kaum Speicher frei – die APK bleibt in der Systempartition.</value>
+  </data>
+  <data name="ActionConfirmPlayWarning" xml:space="preserve">
+    <value>Hinweis: Diese App wird nur deaktiviert, nicht deinstalliert. Eine echte Deinstallation ließe sich nur über den Play Store rückgängig machen.</value>
+  </data>
+  <data name="ActionConfirmPermanentWarning" xml:space="preserve">
+    <value>Warnung: Diese Deinstallation ist endgültig. Es gibt keinen Rückgängig-Befehl – die App lässt sich nur über den Play Store neu installieren.</value>
+  </data>
+  <data name="ActionConfirmPermanentNote" xml:space="preserve">
+    <value>Diese Aktion kann von der App nicht rückgängig gemacht werden. Eine Neuinstallation ist nur über den Play Store möglich.</value>
+  </data>
+  <data name="ActionConfirmPurgeWarning" xml:space="preserve">
+    <value>Warnung: Dadurch werden die übrigen Daten der App endgültig gelöscht. Die App verschwindet vom Gerät und lässt sich nur über den Play Store neu installieren.</value>
+  </data>
+  <data name="RollbackNotRestorableNote" xml:space="preserve">
+    <value>Endgültige Änderung – nicht rückgängig zu machen; über den Play Store neu installieren.</value>
+  </data>
+  <data name="ActionConfirmCautionWarning" xml:space="preserve">
+    <value>Dieses Paket ist als VORSICHT eingestuft. Tippe zur Bestätigung unten den Paketnamen ein.</value>
+  </data>
+  <data name="ActionConfirmTypeLabel" xml:space="preserve">
+    <value>Paketnamen zur Bestätigung eintippen</value>
+  </data>
+  <data name="RollbackButton" xml:space="preserve">
+    <value>Alle Änderungen rückgängig machen</value>
+  </data>
+  <data name="RollbackSummaryFormat" xml:space="preserve">
+    <value>{0} Änderungen in dieser Sitzung</value>
+  </data>
+  <data name="RollbackNote" xml:space="preserve">
+    <value>Macht jede oben erfasste Änderung rückgängig, mit dem genauen Rückgängig-Befehl aus dem gespeicherten Wiederherstellungsprofil (S-06).</value>
+  </data>
+  <data name="RollbackLogButton" xml:space="preserve">
+    <value>Protokoll anzeigen</value>
+  </data>
+  <data name="RollbackHideLogButton" xml:space="preserve">
+    <value>Protokoll ausblenden</value>
+  </data>
+  <data name="RollbackOpenFolderButton" xml:space="preserve">
+    <value>Ordner öffnen</value>
+  </data>
+  <data name="RollbackLogTitle" xml:space="preserve">
+    <value>Aktionsprotokoll</value>
+  </data>
+  <data name="RollbackLogEmptyNote" xml:space="preserve">
+    <value>Das Protokoll ist leer.</value>
+  </data>
+  <data name="RollbackRescueButton" xml:space="preserve">
+    <value>Rettungsdatei speichern</value>
+  </data>
+  <data name="StatusRollbackRunningFormat" xml:space="preserve">
+    <value>Mache {0} Änderung(en) rückgängig...</value>
+  </data>
+  <data name="StatusRollbackDoneFormat" xml:space="preserve">
+    <value>Rückgängig abgeschlossen: {0} von {1} wiederhergestellt.</value>
+  </data>
+  <data name="StatusRollbackPartialFormat" xml:space="preserve">
+    <value>Rückgängig beendet: {0} von {1} wiederhergestellt, {2} nicht bestätigt.</value>
+  </data>
+  <data name="StatusRescueSavedFormat" xml:space="preserve">
+    <value>Rettungsdatei geschrieben: {0}</value>
+  </data>
+  <data name="ColumnName" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="ExportTitle" xml:space="preserve">
+    <value>Paket-Export</value>
+  </data>
+  <data name="ExportButton" xml:space="preserve">
+    <value>Exportieren</value>
+  </data>
+  <data name="ExportCsvOption" xml:space="preserve">
+    <value>Als CSV exportieren</value>
+  </data>
+  <data name="ExportMarkdownOption" xml:space="preserve">
+    <value>Als Markdown exportieren</value>
+  </data>
+  <data name="ExportHtmlOption" xml:space="preserve">
+    <value>Als HTML exportieren</value>
+  </data>
+  <data name="ExportDeviceFormat" xml:space="preserve">
+    <value>Gerät: {0}</value>
+  </data>
+  <data name="ExportCreatedFormat" xml:space="preserve">
+    <value>Erstellt: {0}</value>
+  </data>
+  <data name="ExportCountFormat" xml:space="preserve">
+    <value>{0} Paket(e), {1} Bloatware-Kandidat(en)</value>
+  </data>
+  <data name="StatusExportSavedFormat" xml:space="preserve">
+    <value>Export geschrieben: {0}</value>
+  </data>
+  <data name="StatusExportEmpty" xml:space="preserve">
+    <value>Nichts zu exportieren.</value>
+  </data>
+  <data name="SettingsButton" xml:space="preserve">
+    <value>Einstellungen</value>
+  </data>
+  <data name="SettingsTitle" xml:space="preserve">
+    <value>Einstellungen</value>
+  </data>
+  <data name="SettingsSaveButton" xml:space="preserve">
+    <value>Speichern</value>
+  </data>
+  <data name="SettingsCloseButton" xml:space="preserve">
+    <value>Schließen</value>
+  </data>
+  <data name="SettingsCancelButton" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="SettingsSavedStatus" xml:space="preserve">
+    <value>Einstellungen gespeichert.</value>
+  </data>
+  <data name="SettingsLanguageLabel" xml:space="preserve">
+    <value>Sprache</value>
+  </data>
+  <data name="SettingsLanguageHint" xml:space="preserve">
+    <value>Die neue Sprache gilt nach einem Neustart der App.</value>
+  </data>
+  <data name="LanguageAuto" xml:space="preserve">
+    <value>Automatisch (Windows)</value>
+  </data>
+  <data name="SettingsWhitelistLabel" xml:space="preserve">
+    <value>Whitelist – geschützte Pakete</value>
+  </data>
+  <data name="SettingsWhitelistHint" xml:space="preserve">
+    <value>Pakete auf dieser Liste werden nie verändert. Füge Einträge hinzu oder entferne sie nach Belieben.</value>
+  </data>
+  <data name="SettingsWhitelistPlaceholder" xml:space="preserve">
+    <value>com.example.app</value>
+  </data>
+  <data name="SettingsWhitelistAddButton" xml:space="preserve">
+    <value>Hinzufügen</value>
+  </data>
+  <data name="SettingsWhitelistRemoveButton" xml:space="preserve">
+    <value>Entfernen</value>
+  </data>
+  <data name="SettingsWhitelistResetButton" xml:space="preserve">
+    <value>Standard wiederherstellen</value>
+  </data>
+  <data name="SettingsWhitelistEmptyNote" xml:space="preserve">
+    <value>Keine Einträge.</value>
+  </data>
+  <data name="SettingsAdbPathLabel" xml:space="preserve">
+    <value>ADB-Pfad</value>
+  </data>
+  <data name="SettingsAdbPathHint" xml:space="preserve">
+    <value>Vollständiger Pfad zu adb oder zu dessen platform-tools-Ordner. Leer lassen, damit ADB automatisch gefunden wird.</value>
+  </data>
+  <data name="SettingsAdbPathAutomaticButton" xml:space="preserve">
+    <value>Automatisch erkennen</value>
+  </data>
+  <data name="SettingsIconCacheLabel" xml:space="preserve">
+    <value>Symbol-Cache</value>
+  </data>
+  <data name="SettingsIconCacheUsageFormat" xml:space="preserve">
+    <value>{0} Datei(en), {1}</value>
+  </data>
+  <data name="SettingsIconCacheEmpty" xml:space="preserve">
+    <value>leer</value>
+  </data>
+  <data name="SettingsClearIconCacheButton" xml:space="preserve">
+    <value>Symbol-Cache leeren</value>
+  </data>
+  <data name="StatusIconCacheClearedFormat" xml:space="preserve">
+    <value>Symbol-Cache geleert: {0} Datei(en) entfernt.</value>
+  </data>
+  <data name="SettingsGameListLabel" xml:space="preserve">
+    <value>Spieleliste</value>
+  </data>
+  <data name="SettingsGameListUsageFormat" xml:space="preserve">
+    <value>{0} Spiel(e) gemerkt</value>
+  </data>
+  <data name="SettingsGameListEmpty" xml:space="preserve">
+    <value>leer</value>
+  </data>
+  <data name="SettingsClearGameListButton" xml:space="preserve">
+    <value>Spieleliste zurücksetzen</value>
+  </data>
+  <data name="StatusGameListClearedFormat" xml:space="preserve">
+    <value>Spieleliste zurückgesetzt: {0} Eintrag/Einträge entfernt.</value>
+  </data>
+  <data name="SettingsExpertLabel" xml:space="preserve">
+    <value>Expertenmodus</value>
+  </data>
+  <data name="SettingsExpertOffText" xml:space="preserve">
+    <value>Der Expertenmodus ist aus. Kritische Pakete sind gesperrt.</value>
+  </data>
+  <data name="SettingsExpertOnText" xml:space="preserve">
+    <value>Der Expertenmodus ist an. Kritische Pakete können geändert werden.</value>
+  </data>
+  <data name="SettingsExpertOpenButton" xml:space="preserve">
+    <value>Expertenmodus aktivieren...</value>
+  </data>
+  <data name="SettingsExpertStep1Text" xml:space="preserve">
+    <value>Warnung: Der Expertenmodus hebt den harten Schutz für kritische Pakete auf. Sie zu ändern kann das Gerät instabil machen oder am Starten hindern. Mache nur weiter, wenn du genau weißt, was du tust.</value>
+  </data>
+  <data name="SettingsExpertStep2Text" xml:space="preserve">
+    <value>Zweite Bestätigung: Bitte bestätige noch einmal, dass du das Risiko akzeptierst.</value>
+  </data>
+  <data name="SettingsExpertAck" xml:space="preserve">
+    <value>Ich akzeptiere das Risiko und weiß, dass das Ändern kritischer Pakete das Gerät beschädigen kann.</value>
+  </data>
+  <data name="SettingsExpertContinueButton" xml:space="preserve">
+    <value>Weiter</value>
+  </data>
+  <data name="SettingsExpertEnableButton" xml:space="preserve">
+    <value>Expertenmodus aktivieren</value>
+  </data>
+  <data name="SettingsExpertDisableButton" xml:space="preserve">
+    <value>Expertenmodus deaktivieren</value>
+  </data>
+  <data name="ExpertModeBannerText" xml:space="preserve">
+    <value>Der Expertenmodus ist aktiv: Kritische Pakete können geändert werden. Schalte ihn in den Einstellungen wieder aus, wenn du fertig bist.</value>
+  </data>
+  <data name="StatusExpertModeEnabled" xml:space="preserve">
+    <value>Expertenmodus aktiviert – kritische Pakete können geändert werden.</value>
+  </data>
+  <data name="StatusExpertModeDisabled" xml:space="preserve">
+    <value>Expertenmodus deaktiviert – kritische Pakete sind wieder gesperrt.</value>
+  </data>
+  <data name="ActionConfirmExpertWarning" xml:space="preserve">
+    <value>Expertenmodus: Dies ist ein kritisches Paket. Es zu ändern kann das Gerät instabil machen oder am Starten hindern.</value>
+  </data>
+  <data name="AdbSourceUserConfigured" xml:space="preserve">
+    <value>In den Einstellungen festgelegt</value>
+  </data>
+  <data name="HelpButton" xml:space="preserve">
+    <value>Hilfe</value>
+  </data>
+  <data name="ThemeToggleTip" xml:space="preserve">
+    <value>Zwischen hellem und dunklem Modus wechseln</value>
+  </data>
+  <data name="AppSubtitle" xml:space="preserve">
+    <value>Räume dein Gerät auf – umkehrbar</value>
+  </data>
+  <data name="ChipAdbReady" xml:space="preserve">
+    <value>ADB bereit</value>
+  </data>
+  <data name="ChipAdbMissing" xml:space="preserve">
+    <value>ADB fehlt</value>
+  </data>
+  <data name="ChipNoDevice" xml:space="preserve">
+    <value>Kein Gerät</value>
+  </data>
+  <data name="HelpTitle" xml:space="preserve">
+    <value>Hilfe</value>
+  </data>
+  <data name="HelpTabUserGuide" xml:space="preserve">
+    <value>Anleitung</value>
+  </data>
+  <data name="HelpTabAbout" xml:space="preserve">
+    <value>Info</value>
+  </data>
+  <data name="HelpCloseButton" xml:space="preserve">
+    <value>Schließen</value>
+  </data>
+  <data name="AboutVersionFormat" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+  <data name="AboutLicenseText" xml:space="preserve">
+    <value>Lizenz: MIT</value>
+  </data>
+  <data name="AboutComponentsLabel" xml:space="preserve">
+    <value>Komponenten von Drittanbietern</value>
+  </data>
+  <data name="AboutComponentsBody" xml:space="preserve">
+    <value>Avalonia UI, CommunityToolkit.Mvvm, SkiaSharp und Markdown.Avalonia – alle unter MIT-Lizenz.</value>
+  </data>
+  <data name="AboutDisclaimerText" xml:space="preserve">
+    <value>Nicht mit Google LLC verbunden, von ihr empfohlen oder ein Produkt von ihr. „Android“ ist eine Marke von Google LLC.</value>
+  </data>
+  <data name="AboutWarningText" xml:space="preserve">
+    <value>Nutzung auf eigene Gefahr: Das Entfernen des falschen Pakets kann dein Gerät beschädigen (bis hin zum Zurücksetzen auf Werkseinstellungen).</value>
+  </data>
+</root>

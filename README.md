@@ -31,6 +31,7 @@ Windows may show a warning on the first start.
 - Restore removed apps, or undo all changes of a session
 - Export the list (HTML / CSV / Markdown)
 - Detect ADB automatically; download it with one click if it is missing
+- English and German interface (follows the Windows language by default)
 - Light and dark mode
 
 

@@ -7,6 +7,7 @@
         mc:Ignorable="d" d:DesignWidth="860" d:DesignHeight="720"
         x:Class="AndroidDebloater.App.Views.HelpWindow"
         x:DataType="vm:HelpViewModel"
+        Icon="/Assets/app.ico"
         Width="860" Height="720"
         MinWidth="620" MinHeight="460"
         WindowStartupLocation="CenterOwner"
@@ -48,8 +49,9 @@
                 <!-- Beide Ansichten liegen im selben Grid und werden umgeschaltet. -->
                 <Grid>
 
-                    <!-- Anleitung: aus der gebuendelten USER-GUIDE.md (offline, G-14). -->
-                    <md:MarkdownScrollViewer Source="avares://AndroidDebloater.App/Assets/USER-GUIDE.md"
+                    <!-- Anleitung: aus der gebuendelten USER-GUIDE(.de).md (offline, G-14),
+                         gewaehlt nach der Anzeigesprache. -->
+                    <md:MarkdownScrollViewer Source="{Binding UserGuideSource}"
                                              IsVisible="{Binding IsUserGuideVisible}" />
 
                     <!-- About (G-13): Version, Drittlizenzen, Disclaimer. -->

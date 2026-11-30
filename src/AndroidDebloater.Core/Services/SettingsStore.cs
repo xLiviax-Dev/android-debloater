@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using AndroidDebloater.Core.Models;
@@ -11,8 +12,12 @@ namespace AndroidDebloater.Core.Services;
 /// </summary>
 public static class SettingsStore
 {
-    /// <summary>Sprachen, die in dieser Version wählbar sind (Auswahl vorbereitet).</summary>
-    public static IReadOnlyList<string> SupportedLanguages { get; } = new[] { AppSettings.DefaultLanguage };
+    /// <summary>Sprachcodes der Oberfläche: "auto" (Windows folgen), "en", "de".</summary>
+    public static IReadOnlyList<string> SupportedLanguages { get; } =
+        new[] { AppSettings.AutoLanguage, "en", "de" };
+
+    private static readonly CultureInfo GermanCulture = new("de");
+    private static readonly CultureInfo EnglishCulture = new("en");
 
     private static readonly JsonSerializerOptions SerializerOptions = new()
     {
@@ -69,14 +74,50 @@ public static class SettingsStore
     }
 
     /// <summary>
-    /// Überträgt die Einstellungen in die Laufzeit: Whitelist (P2-5) und
-    /// Experten-Mode (S-20). Wird beim Start und nach jeder Änderung aufgerufen.
+    /// Überträgt die Einstellungen in die Laufzeit: Anzeigesprache, Whitelist
+    /// (P2-5) und Experten-Mode (S-20). Wird beim Start und nach jeder Änderung
+    /// aufgerufen.
     /// </summary>
     public static void Apply(AppSettings settings)
     {
         ArgumentNullException.ThrowIfNull(settings);
 
+        ApplyLanguage(settings.Language);
         ProtectionLists.SetWhitelist(settings.EffectiveWhitelist);
         ProtectionLists.SetExpertMode(settings.ExpertMode);
+    }
+
+    /// <summary>
+    /// Bestimmt die Anzeigesprache aus einem gespeicherten Sprachcode: "en"
+    /// und "de" sind fest, "auto" (oder unbekannt) folgt der Windows-Sprache
+    /// (Deutsch, sonst Englisch).
+    /// </summary>
+    public static CultureInfo ResolveLanguage(string? language)
+    {
+        if (string.Equals(language, "de", StringComparison.OrdinalIgnoreCase))
+        {
+            return GermanCulture;
+        }
+
+        if (string.Equals(language, "en", StringComparison.OrdinalIgnoreCase))
+        {
+            return EnglishCulture;
+        }
+
+        return CultureInfo.InstalledUICulture.TwoLetterISOLanguageName == "de"
+            ? GermanCulture
+            : EnglishCulture;
+    }
+
+    /// <summary>
+    /// Setzt die Anzeigesprache für die Resource-Lookups. Ein Wechsel wirkt
+    /// erst beim nächsten Start vollständig, weil Fenstertexte beim Öffnen
+    /// gesetzt werden.
+    /// </summary>
+    public static void ApplyLanguage(string? language)
+    {
+        var culture = ResolveLanguage(language);
+        CultureInfo.DefaultThreadCurrentUICulture = culture;
+        CultureInfo.CurrentUICulture = culture;
     }
 }

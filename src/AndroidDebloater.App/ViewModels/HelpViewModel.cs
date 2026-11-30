@@ -23,6 +23,15 @@ public partial class HelpViewModel : ViewModelBase
     public string UserGuideTab => Strings.HelpTabUserGuide;
     public string AboutTab => Strings.HelpTabAbout;
 
+    /// <summary>
+    /// Quelldatei der Anleitung in der aktuellen Anzeigesprache (Englisch oder
+    /// Deutsch); gebuendelt als AvaloniaResource (M11).
+    /// </summary>
+    public string UserGuideSource =>
+        CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "de"
+            ? "avares://AndroidDebloater.App/Assets/USER-GUIDE.de.md"
+            : "avares://AndroidDebloater.App/Assets/USER-GUIDE.md";
+
     /// <summary>True, wenn die Anleitung angezeigt wird.</summary>
     public bool IsUserGuideVisible => SelectedTabIndex == 0;
 
