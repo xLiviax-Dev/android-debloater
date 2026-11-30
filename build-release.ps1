@@ -15,7 +15,7 @@
       release\installer\AndroidDebloater-Setup-<Version>.exe
 
 .PARAMETER Version
-    Versionsnummer fuer EXE, About-Dialog, Installer und Dateinamen (Standard 1.1.0).
+    Versionsnummer fuer EXE, About-Dialog, Installer und Dateinamen (Standard 1.2.0).
 
 .PARAMETER PlatformTools
     Nur mit -WithAdb: Ordner mit adb.exe, der mitgeliefert wird. Standard: der Ordner,
@@ -34,7 +34,7 @@
     .\build-release.ps1 -WithAdb
 #>
 param(
-    [string]$Version = '1.1.0',
+    [string]$Version = '1.2.0',
     [string]$PlatformTools = (Join-Path $env:LOCALAPPDATA 'Android Debloater\platform-tools'),
     [switch]$WithAdb,
     [switch]$SkipInstaller
