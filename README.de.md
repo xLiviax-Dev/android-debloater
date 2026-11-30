@@ -63,4 +63,4 @@ MIT — siehe [LICENSE](LICENSE).
 
 Wenn dir dieses Tool Zeit gespart hat oder gefällt, freue ich mich über einen kleinen Kaffee!
 
-[![Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20me-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/DEIN_NAME)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20me-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/xliviax)
