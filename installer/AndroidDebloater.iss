@@ -1,10 +1,10 @@
 ; Inno-Setup-Skript fuer Android Debloater (Windows x64)
 ; Wird von build-release.ps1 aufgerufen und bekommt dabei uebergeben:
-;   /DAppVersion=1.2.1   /DSourceDir=<portabler Ordner>   /DOutputDir=<Zielordner>
+;   /DAppVersion=1.2.2   /DSourceDir=<portabler Ordner>   /DOutputDir=<Zielordner>
 ; Der Installer enthaelt genau dieselben Dateien wie das portable ZIP.
 
 #ifndef AppVersion
-  #define AppVersion "1.2.1"
+  #define AppVersion "1.2.2"
 #endif
 #ifndef SourceDir
   #define SourceDir "..\release\portable\AndroidDebloater-Win-x64"
