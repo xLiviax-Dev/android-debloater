@@ -234,6 +234,9 @@
   <data name="ColumnIcon" xml:space="preserve">
     <value>Icon</value>
   </data>
+  <data name="ColumnSelect" xml:space="preserve">
+    <value>Select</value>
+  </data>
   <data name="PackageLoadIconHint" xml:space="preserve">
     <value>Load icon and app name from the device</value>
   </data>
@@ -443,6 +446,36 @@
   </data>
   <data name="ActionConfirmTypeLabel" xml:space="preserve">
     <value>Type the package name to confirm</value>
+  </data>
+  <data name="BatchSelectedFormat" xml:space="preserve">
+    <value>{0} selected</value>
+  </data>
+  <data name="BatchSelectAllButton" xml:space="preserve">
+    <value>Select all</value>
+  </data>
+  <data name="BatchClearButton" xml:space="preserve">
+    <value>Clear selection</value>
+  </data>
+  <data name="BatchActionButton" xml:space="preserve">
+    <value>Batch action ▾</value>
+  </data>
+  <data name="ActionConfirmBatchSummaryFormat" xml:space="preserve">
+    <value>{0} packages in this batch action:</value>
+  </data>
+  <data name="ActionConfirmBatchTypeLabel" xml:space="preserve">
+    <value>Type the number of packages to confirm</value>
+  </data>
+  <data name="ActionConfirmBatchTypeWarning" xml:space="preserve">
+    <value>At least one selected package is classified as CAUTION or CRITICAL. Type the number of packages below to confirm.</value>
+  </data>
+  <data name="StatusBatchActionRunningFormat" xml:space="preserve">
+    <value>Running batch action {0} of {1}...</value>
+  </data>
+  <data name="StatusBatchActionDoneFormat" xml:space="preserve">
+    <value>Batch action complete: {0} of {1} succeeded.</value>
+  </data>
+  <data name="StatusBatchNothingToDo" xml:space="preserve">
+    <value>No selected package supports this action.</value>
   </data>
   <data name="RollbackButton" xml:space="preserve">
     <value>Undo all changes</value>

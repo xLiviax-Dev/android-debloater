@@ -36,6 +36,7 @@ Windows may show a warning on the first start.
 - List installed apps (system and user) with sizes and status
 - Classify packages as safe / caution / critical, based on real signals (no guessing)
 - Remove apps reversibly, or disable them
+- Select several apps of a category and apply a batch action (disable, uninstall, enable, remove) to all of them at once
 - Restore removed apps, or undo all changes of a session
 - Export the list (HTML / CSV / Markdown)
 - Detect ADB automatically; download it with one click if it is missing

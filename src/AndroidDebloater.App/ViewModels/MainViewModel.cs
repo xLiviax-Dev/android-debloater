@@ -101,15 +101,23 @@ public partial class MainViewModel : ViewModelBase
     /// <summary>
     /// Fußnote des Bestätigungsdialogs: normaler Hinweis auf den Rückweg bzw.
     /// bei einer endgültigen Aktion (S-21) der Hinweis, dass nur eine
-    /// Neuinstallation über den Play Store möglich ist.
+    /// Neuinstallation über den Play Store möglich ist. Enthält eine
+    /// Sammelaktion auch nur eine endgültige Aktion, wird gewarnt.
     /// </summary>
-    public string ActionConfirmNote => PendingAction is { IsPermanent: true }
+    public string ActionConfirmNote => PendingActions.Any(plan => plan.IsPermanent)
         ? Strings.ActionConfirmPermanentNote
         : Strings.ActionConfirmNote;
 
     public string ActionConfirmYes => Strings.ActionConfirmYes;
     public string ActionConfirmCancel => Strings.ActionConfirmCancel;
-    public string ActionConfirmTypeLabel => Strings.ActionConfirmTypeLabel;
+
+    /// <summary>
+    /// Beschriftung über dem Eingabefeld: bei einer Sammelaktion wird die Anzahl
+    /// der Pakete eingetippt, bei einer Einzelaktion der Paketname.
+    /// </summary>
+    public string ActionConfirmTypeLabel => IsBatchAction
+        ? Strings.ActionConfirmBatchTypeLabel
+        : Strings.ActionConfirmTypeLabel;
 
     public string RollbackButton => Strings.RollbackButton;
     public string RollbackNote => Strings.RollbackNote;
@@ -197,6 +205,8 @@ public partial class MainViewModel : ViewModelBase
     [NotifyCanExecuteChangedFor(nameof(ScanPackagesCommand))]
     [NotifyCanExecuteChangedFor(nameof(ConfirmActionCommand))]
     [NotifyCanExecuteChangedFor(nameof(ActCommand))]
+    [NotifyCanExecuteChangedFor(nameof(ActBatchCommand))]
+    [NotifyCanExecuteChangedFor(nameof(SelectAllVisibleCommand))]
     [NotifyCanExecuteChangedFor(nameof(ExportCommand))]
     [NotifyCanExecuteChangedFor(nameof(OpenSettingsCommand))]
     [NotifyCanExecuteChangedFor(nameof(OpenHelpCommand))]
@@ -257,9 +267,20 @@ public partial class MainViewModel : ViewModelBase
     [ObservableProperty]
     private int _tabCountRemoved;
 
-    /// <summary>Der Plan, der gerade bestätigt werden soll (Dry-Run, S-08).</summary>
+    /// <summary>
+    /// Die Pläne, die gerade bestätigt werden sollen (Dry-Run, S-08): ein
+    /// einzelner Plan bei einer Zeilenaktion oder mehrere bei einer Sammelaktion
+    /// (Mehrfachauswahl pro Kategorie).
+    /// </summary>
     [ObservableProperty]
-    private PlannedAction? _pendingAction;
+    private IReadOnlyList<PlannedAction> _pendingActions = Array.Empty<PlannedAction>();
+
+    /// <summary>True, wenn die aktuelle Bestätigung mehr als ein Paket betrifft.</summary>
+    public bool IsBatchAction => PendingActions.Count > 1;
+
+    /// <summary>Anzahl der für eine Sammelaktion markierten Pakete (alle Kategorien).</summary>
+    [ObservableProperty]
+    private int _selectedCount;
 
     /// <summary>True, wenn der Bestätigungsdialog vor einer Aktion angezeigt wird.</summary>
     [ObservableProperty]
@@ -356,6 +377,17 @@ public partial class MainViewModel : ViewModelBase
         }
     }
 
+    /// <summary>True, wenn die Sammelaktions-Leiste angezeigt werden soll (mindestens ein Paket markiert).</summary>
+    public bool IsBatchVisible => SelectedCount > 0;
+
+    /// <summary>Anzeigetext der Leiste: Anzahl der markierten Pakete.</summary>
+    public string BatchSummaryText =>
+        string.Format(CultureInfo.CurrentCulture, Strings.BatchSelectedFormat, SelectedCount);
+
+    public string BatchSelectAllButton => Strings.BatchSelectAllButton;
+    public string BatchClearButton => Strings.BatchClearButton;
+    public string BatchActionButton => Strings.BatchActionButton;
+
     /// <summary>Zusammenfassung des Downloads für die Bestätigung.</summary>
     public string ConfirmBody
     {
@@ -389,22 +421,42 @@ public partial class MainViewModel : ViewModelBase
     {
         get
         {
-            if (PendingAction is not { } plan)
+            if (PendingActions.Count == 0)
             {
                 return string.Empty;
             }
 
-            var package = plan.Package;
+            if (!IsBatchAction)
+            {
+                var plan = PendingActions[0];
+                var package = plan.Package;
+                var single = new List<string>
+                {
+                    $"{Strings.ActionConfirmPackage}: {package.DisplayText} ({package.PackageName})",
+                    string.Empty,
+                    $"{Strings.ActionConfirmCommand}: {plan.CommandText}",
+                };
+
+                if (!plan.IsPermanent)
+                {
+                    single.Add($"{Strings.ActionConfirmUndo}: {plan.RestoreCommandText}");
+                }
+
+                return string.Join(Environment.NewLine, single);
+            }
+
+            // Sammelaktion: je Paket eine Zeile mit Befehl; einmalige Rückwege
+            // werden der Übersicht wegen ausgelassen (sie stehen im Profil).
             var lines = new List<string>
             {
-                $"{Strings.ActionConfirmPackage}: {package.DisplayText} ({package.PackageName})",
+                string.Format(CultureInfo.CurrentCulture, Strings.ActionConfirmBatchSummaryFormat, PendingActions.Count),
                 string.Empty,
-                $"{Strings.ActionConfirmCommand}: {plan.CommandText}",
             };
 
-            if (!plan.IsPermanent)
+            foreach (var plan in PendingActions)
             {
-                lines.Add($"{Strings.ActionConfirmUndo}: {plan.RestoreCommandText}");
+                lines.Add($"{Strings.ActionConfirmPackage}: {plan.Package.DisplayText} ({plan.Package.PackageName})");
+                lines.Add($"    {Strings.ActionConfirmCommand}: {plan.CommandText}");
             }
 
             return string.Join(Environment.NewLine, lines);
@@ -419,7 +471,7 @@ public partial class MainViewModel : ViewModelBase
     {
         get
         {
-            if (PendingAction is null || SelectedDevice is not { } device)
+            if (PendingActions.Count == 0 || SelectedDevice is not { } device)
             {
                 return string.Empty;
             }
@@ -464,14 +516,35 @@ public partial class MainViewModel : ViewModelBase
     {
         get
         {
-            if (PendingAction is not { } plan)
+            if (PendingActions.Count == 0)
             {
                 return string.Empty;
             }
 
-            return string.Join(
-                Environment.NewLine,
-                ActionConfirmationRules.Warnings(plan.Action, plan.Package.Safety));
+            var lines = new List<string>();
+            foreach (var plan in PendingActions)
+            {
+                foreach (var warning in ActionConfirmationRules.Warnings(plan.Action, plan.Package.Safety))
+                {
+                    if (!lines.Contains(warning))
+                    {
+                        lines.Add(warning);
+                    }
+                }
+            }
+
+            if (IsBatchAction)
+            {
+                // Bei einer Sammelaktion passt der Einzel-Hinweis "Paketnamen
+                // eintippen" nicht; er wird durch die Batch-Bestätigung ersetzt.
+                lines.Remove(Strings.ActionConfirmCautionWarning);
+                if (ActionConfirmRequiresTyping && !lines.Contains(Strings.ActionConfirmBatchTypeWarning))
+                {
+                    lines.Add(Strings.ActionConfirmBatchTypeWarning);
+                }
+            }
+
+            return string.Join(Environment.NewLine, lines);
         }
     }
 
@@ -483,10 +556,33 @@ public partial class MainViewModel : ViewModelBase
     /// nur bei CAUTION/CRITICAL; SAFE-Pakete bestätigen per Klick).
     /// </summary>
     public bool ActionConfirmRequiresTyping
-        => PendingAction is { } plan && ActionConfirmationRules.RequiresTyping(plan.Package.Safety);
+    {
+        get
+        {
+            if (PendingActions.Count == 0)
+            {
+                return false;
+            }
 
-    /// <summary>Der einzutippende Paketname (Platzhalter im Eingabefeld).</summary>
-    public string ActionConfirmTypePlaceholder => PendingAction?.Package.PackageName ?? string.Empty;
+            // Einzelaktion: nur die eine Gefahrenstufe zählt. Sammelaktion:
+            // sobald ein markiertes Paket VORSICHT oder KRITISCH ist, muss die
+            // Anzahl eingetippt werden (S-09/S-16).
+            return IsBatchAction
+                ? PendingActions.Any(plan => ActionConfirmationRules.RequiresTyping(plan.Package.Safety))
+                : ActionConfirmationRules.RequiresTyping(PendingActions[0].Package.Safety);
+        }
+    }
+
+    /// <summary>
+    /// Der einzutippende Wert (Platzhalter im Eingabefeld): bei einer
+    /// Sammelaktion die Anzahl der Pakete, sonst der Paketname.
+    /// </summary>
+    public string ActionConfirmTypePlaceholder => PendingActions.Count switch
+    {
+        0 => string.Empty,
+        1 => PendingActions[0].Package.PackageName,
+        var count => count.ToString(CultureInfo.CurrentCulture),
+    };
 
     /// <summary>True, wenn in dieser Sitzung Änderungen gesichert wurden (S-04).</summary>
     public bool HasRollbackEntries => _executor?.Profile is { IsEmpty: false };
@@ -530,10 +626,16 @@ public partial class MainViewModel : ViewModelBase
             return true;
         }
 
-        return string.Equals(
-            ActionConfirmTypedName.Trim(),
-            PendingAction?.Package.PackageName,
-            StringComparison.Ordinal);
+        var typed = ActionConfirmTypedName.Trim();
+        if (IsBatchAction)
+        {
+            // Sammelaktion: die Anzahl der betroffenen Pakete eintippen.
+            return string.Equals(typed, PendingActions.Count.ToString(CultureInfo.CurrentCulture), StringComparison.Ordinal)
+                || string.Equals(typed, PendingActions.Count.ToString(CultureInfo.InvariantCulture), StringComparison.Ordinal);
+        }
+
+        return PendingActions.Count == 1
+            && string.Equals(typed, PendingActions[0].Package.PackageName, StringComparison.Ordinal);
     }
 
     private void BeginBusy()
@@ -902,6 +1004,7 @@ public partial class MainViewModel : ViewModelBase
         FilteredPackages = new ObservableCollection<AndroidPackage>(query);
         OnPropertyChanged(nameof(PackageCountText));
         UpdateTabCounts();
+        RefreshSelection();
     }
 
     /// <summary>
@@ -964,6 +1067,7 @@ public partial class MainViewModel : ViewModelBase
         FilteredPackages = new ObservableCollection<AndroidPackage>();
         OnPropertyChanged(nameof(PackageCountText));
         UpdateTabCounts();
+        RefreshSelection();
     }
 
     [RelayCommand(CanExecute = nameof(CanInteract))]
@@ -1046,8 +1150,141 @@ public partial class MainViewModel : ViewModelBase
             return;
         }
 
-        PendingAction = plan;
+        PendingActions = new[] { plan };
         IsActionConfirmVisible = true;
+    }
+
+    /// <summary>
+    /// Bereitet eine Sammelaktion vor: Für alle markierten Pakete, die diese
+    /// Aktion unterstützen, wird je ein Plan gebaut und gemeinsam bestätigt
+    /// (Mehrfachauswahl pro Kategorie).
+    /// </summary>
+    [RelayCommand(CanExecute = nameof(CanInteract))]
+    private void ActBatch(PackageAction action)
+    {
+        var plans = BuildBatchPlans(action);
+        if (plans.Count == 0)
+        {
+            Status = Strings.StatusBatchNothingToDo;
+            return;
+        }
+
+        PendingActions = plans;
+        IsActionConfirmVisible = true;
+    }
+
+    /// <summary>
+    /// Alle Pläne für die markierten Pakete, die die gewählte Aktion gerade
+    /// anbieten. Gesperrte Pakete liefern keine Aktion und werden übergangen.
+    /// </summary>
+    private List<PlannedAction> BuildBatchPlans(PackageAction action)
+    {
+        var plans = new List<PlannedAction>();
+        foreach (var package in Packages)
+        {
+            if (!package.IsSelected)
+            {
+                continue;
+            }
+
+            foreach (var plan in ActionPlanner.AvailableActions(package))
+            {
+                if (plan.Action == action)
+                {
+                    plans.Add(plan);
+                    break;
+                }
+            }
+        }
+
+        return plans;
+    }
+
+    /// <summary>
+    /// Auswahl der Sammelaktion für das Menü: je Aktion ein Beispielplan
+    /// (für die Beschriftung), in fester Reihenfolge. Nur Aktionen, die
+    /// mindestens ein markiertes Paket gerade anbietet.
+    /// </summary>
+    public IReadOnlyList<PlannedAction> GetBatchActionOptions()
+    {
+        var byAction = new Dictionary<PackageAction, PlannedAction>();
+        foreach (var package in Packages)
+        {
+            if (!package.IsSelected)
+            {
+                continue;
+            }
+
+            foreach (var plan in ActionPlanner.AvailableActions(package))
+            {
+                byAction.TryAdd(plan.Action, plan);
+            }
+        }
+
+        var options = new List<PlannedAction>(byAction.Count);
+        foreach (var action in BatchActionOrder)
+        {
+            if (byAction.TryGetValue(action, out var plan))
+            {
+                options.Add(plan);
+            }
+        }
+
+        return options;
+    }
+
+    /// <summary>Feste Reihenfolge der Sammelaktionen im Menü.</summary>
+    private static readonly PackageAction[] BatchActionOrder =
+    {
+        PackageAction.DisableForUser,
+        PackageAction.EnableForUser,
+        PackageAction.UninstallForUser,
+        PackageAction.InstallExisting,
+        PackageAction.UninstallKeepData,
+        PackageAction.UninstallPermanent,
+        PackageAction.PurgeRemovedData,
+    };
+
+    /// <summary>
+    /// Markiert alle gerade sichtbaren Pakete (Filter/Suche berücksichtigt),
+    /// damit auch große Listen schnell bearbeitet werden können.
+    /// </summary>
+    [RelayCommand(CanExecute = nameof(CanInteract))]
+    private void SelectAllVisible()
+    {
+        foreach (var package in FilteredPackages)
+        {
+            package.IsSelected = true;
+        }
+
+        RefreshSelection();
+    }
+
+    /// <summary>Hebt die Markierung aller Pakete auf.</summary>
+    [RelayCommand]
+    private void ClearSelection()
+    {
+        foreach (var package in Packages)
+        {
+            package.IsSelected = false;
+        }
+
+        RefreshSelection();
+    }
+
+    /// <summary>
+    /// Meldet dem ViewModel, dass sich eine Markierung geändert hat (Klick auf
+    /// ein Kontrollkästchen). Anzahl und mögliche Sammelaktionen werden neu
+    /// berechnet.
+    /// </summary>
+    public void NotifySelectionChanged() => RefreshSelection();
+
+    /// <summary>Zählt die markierten Pakete und meldet die abhängigen Anzeigewerte.</summary>
+    private void RefreshSelection()
+    {
+        SelectedCount = Packages.Count(package => package.IsSelected);
+        OnPropertyChanged(nameof(IsBatchVisible));
+        OnPropertyChanged(nameof(BatchSummaryText));
     }
 
     /// <summary>
@@ -1057,10 +1294,10 @@ public partial class MainViewModel : ViewModelBase
     [RelayCommand(CanExecute = nameof(CanConfirmAction))]
     private async Task ConfirmActionAsync()
     {
-        var plan = PendingAction;
+        var plans = PendingActions;
         IsActionConfirmVisible = false;
 
-        if (plan is null)
+        if (plans.Count == 0)
         {
             return;
         }
@@ -1069,31 +1306,65 @@ public partial class MainViewModel : ViewModelBase
         if (runner is null || SelectedDevice is not { IsOnline: true } device)
         {
             Status = Strings.StatusNoDevice;
-            PendingAction = null;
+            PendingActions = Array.Empty<PlannedAction>();
             return;
         }
 
         runner.Serial = device.Serial;
         BeginBusy();
-        Status = string.Format(
-            CultureInfo.CurrentCulture,
-            Strings.StatusActionRunningFormat,
-            plan.Package.PackageName);
 
         try
         {
             var executor = EnsureExecutor(runner, device);
-            var outcome = await executor.ExecuteAsync(plan).ConfigureAwait(true);
 
-            Status = outcome.Succeeded
-                ? string.Format(
+            if (plans.Count == 1)
+            {
+                var plan = plans[0];
+                Status = string.Format(
                     CultureInfo.CurrentCulture,
-                    Strings.StatusActionDoneFormat,
-                    plan.Package.DisplayText)
-                : string.Format(
+                    Strings.StatusActionRunningFormat,
+                    plan.Package.PackageName);
+
+                var outcome = await executor.ExecuteAsync(plan).ConfigureAwait(true);
+
+                Status = outcome.Succeeded
+                    ? string.Format(
+                        CultureInfo.CurrentCulture,
+                        Strings.StatusActionDoneFormat,
+                        plan.Package.DisplayText)
+                    : string.Format(
+                        CultureInfo.CurrentCulture,
+                        Strings.StatusActionFailedFormat,
+                        outcome.Message ?? plan.Package.PackageName);
+            }
+            else
+            {
+                // Sammelaktion: die Pläne nacheinander ausführen; ein Fehler bei
+                // einem Paket stoppt die übrigen nicht (S-04 sichert jeden Rückweg).
+                var succeeded = 0;
+                var index = 0;
+                foreach (var plan in plans)
+                {
+                    index++;
+                    Status = string.Format(
+                        CultureInfo.CurrentCulture,
+                        Strings.StatusBatchActionRunningFormat,
+                        index,
+                        plans.Count);
+
+                    var outcome = await executor.ExecuteAsync(plan).ConfigureAwait(true);
+                    if (outcome.Succeeded)
+                    {
+                        succeeded++;
+                    }
+                }
+
+                Status = string.Format(
                     CultureInfo.CurrentCulture,
-                    Strings.StatusActionFailedFormat,
-                    outcome.Message ?? plan.Package.PackageName);
+                    Strings.StatusBatchActionDoneFormat,
+                    succeeded,
+                    plans.Count);
+            }
 
             ApplyFilter();
         }
@@ -1106,7 +1377,15 @@ public partial class MainViewModel : ViewModelBase
         }
         finally
         {
-            PendingAction = null;
+            PendingActions = Array.Empty<PlannedAction>();
+
+            // Nach einer Sammelaktion die Markierung aufheben, damit die
+            // nächste Auswahl bei null beginnt.
+            if (plans.Count > 1)
+            {
+                ClearSelection();
+            }
+
             EndBusy();
             NotifyRollbackState();
         }
@@ -1117,7 +1396,7 @@ public partial class MainViewModel : ViewModelBase
     private void CancelAction()
     {
         IsActionConfirmVisible = false;
-        PendingAction = null;
+        PendingActions = Array.Empty<PlannedAction>();
     }
 
     /// <summary>
@@ -1465,9 +1744,10 @@ public partial class MainViewModel : ViewModelBase
 
     partial void OnIsActionConfirmVisibleChanged(bool value) => RaiseStateDependentProperties();
 
-    partial void OnPendingActionChanged(PlannedAction? value)
+    partial void OnPendingActionsChanged(IReadOnlyList<PlannedAction> value)
     {
         ActionConfirmTypedName = string.Empty;
+        OnPropertyChanged(nameof(IsBatchAction));
         OnPropertyChanged(nameof(ActionConfirmBody));
         OnPropertyChanged(nameof(ActionConfirmNote));
         OnPropertyChanged(nameof(ActionConfirmDevice));
@@ -1475,6 +1755,7 @@ public partial class MainViewModel : ViewModelBase
         OnPropertyChanged(nameof(HasActionConfirmWarnings));
         OnPropertyChanged(nameof(ActionConfirmRequiresTyping));
         OnPropertyChanged(nameof(ActionConfirmTypePlaceholder));
+        OnPropertyChanged(nameof(ActionConfirmTypeLabel));
         ConfirmActionCommand.NotifyCanExecuteChanged();
     }
 

@@ -54,6 +54,18 @@ public partial class PackageTableView : UserControl
     }
 
     /// <summary>
+    /// Mehrfachauswahl: meldet das Setzen bzw. Aufheben der Markierung an das
+    /// ViewModel, damit Anzahl und mögliche Sammelaktionen neu berechnet werden.
+    /// </summary>
+    private void OnSelectCheckBoxClick(object? sender, RoutedEventArgs e)
+    {
+        if (DataContext is MainViewModel viewModel)
+        {
+            viewModel.NotifySelectionChanged();
+        }
+    }
+
+    /// <summary>
     /// Rechtsklick auf eine Zeile öffnet dasselbe Aktionsmenü wie die Spalte.
     /// Die Tabelle selbst kennt keine Zeilenselektion, daher wird die Zeile
     /// über den Treffer (Source) ermittelt.

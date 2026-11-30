@@ -234,6 +234,9 @@
   <data name="ColumnIcon" xml:space="preserve">
     <value>Symbol</value>
   </data>
+  <data name="ColumnSelect" xml:space="preserve">
+    <value>Auswahl</value>
+  </data>
   <data name="PackageLoadIconHint" xml:space="preserve">
     <value>Symbol und App-Namen vom Gerät laden</value>
   </data>
@@ -443,6 +446,36 @@
   </data>
   <data name="ActionConfirmTypeLabel" xml:space="preserve">
     <value>Paketnamen zur Bestätigung eintippen</value>
+  </data>
+  <data name="BatchSelectedFormat" xml:space="preserve">
+    <value>{0} ausgewählt</value>
+  </data>
+  <data name="BatchSelectAllButton" xml:space="preserve">
+    <value>Alle auswählen</value>
+  </data>
+  <data name="BatchClearButton" xml:space="preserve">
+    <value>Auswahl aufheben</value>
+  </data>
+  <data name="BatchActionButton" xml:space="preserve">
+    <value>Sammelaktion ▾</value>
+  </data>
+  <data name="ActionConfirmBatchSummaryFormat" xml:space="preserve">
+    <value>{0} Pakete in dieser Sammelaktion:</value>
+  </data>
+  <data name="ActionConfirmBatchTypeLabel" xml:space="preserve">
+    <value>Anzahl der Pakete zur Bestätigung eintippen</value>
+  </data>
+  <data name="ActionConfirmBatchTypeWarning" xml:space="preserve">
+    <value>Mindestens ein ausgewähltes Paket ist als VORSICHT oder KRITISCH eingestuft. Tippe unten zur Bestätigung die Anzahl der Pakete ein.</value>
+  </data>
+  <data name="StatusBatchActionRunningFormat" xml:space="preserve">
+    <value>Führe Sammelaktion {0} von {1} aus...</value>
+  </data>
+  <data name="StatusBatchActionDoneFormat" xml:space="preserve">
+    <value>Sammelaktion abgeschlossen: {0} von {1} erfolgreich.</value>
+  </data>
+  <data name="StatusBatchNothingToDo" xml:space="preserve">
+    <value>Kein ausgewähltes Paket unterstützt diese Aktion.</value>
   </data>
   <data name="RollbackButton" xml:space="preserve">
     <value>Alle Änderungen rückgängig machen</value>

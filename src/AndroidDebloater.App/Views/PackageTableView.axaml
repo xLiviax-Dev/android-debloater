@@ -29,6 +29,20 @@
                CanUserResizeColumns="True"
                ContextRequested="OnRowContextRequested">
         <TableView.Columns>
+            <TableViewColumn Header="{x:Static loc:Strings.ColumnSelect}" Width="Auto">
+                <TableViewColumn.CellTemplate>
+                    <DataTemplate x:DataType="models:AndroidPackage">
+                        <!-- Mehrfachauswahl: markiert die Zeile fuer eine Sammelaktion.
+                             Der Klick meldet die Aenderung an das ViewModel, das die
+                             Anzahl und die moeglichen Sammelaktionen neu berechnet. -->
+                        <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                                  Click="OnSelectCheckBoxClick"
+                                  HorizontalAlignment="Center"
+                                  VerticalAlignment="Center" />
+                    </DataTemplate>
+                </TableViewColumn.CellTemplate>
+            </TableViewColumn>
+
             <TableViewColumn Header="{x:Static loc:Strings.ColumnIcon}" Width="Auto">
                 <TableViewColumn.CellTemplate>
                     <DataTemplate x:DataType="models:AndroidPackage">

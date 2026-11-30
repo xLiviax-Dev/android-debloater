@@ -20,6 +20,7 @@ public sealed class AndroidPackage : INotifyPropertyChanged
     private bool _hidden;
     private bool _suspended;
     private bool _stopped;
+    private bool _selected;
     private int _enabledState;
 
     /// <summary>Vollständiger Paketname, z. B. "com.android.fmradio".</summary>
@@ -217,6 +218,24 @@ public sealed class AndroidPackage : INotifyPropertyChanged
 
     /// <summary>True, wenn bereits ein Icon-Bild vorliegt.</summary>
     public bool HasIcon => _iconPng is { Length: > 0 };
+
+    /// <summary>
+    /// True, wenn das Paket für eine Sammelaktion markiert ist (Mehrfachauswahl
+    /// pro Kategorie). Die Markierung ist nur ein UI-Zustand und hat keinen
+    /// Einfluss auf das Gerät, bis eine Sammelaktion bestätigt wird.
+    /// </summary>
+    public bool IsSelected
+    {
+        get => _selected;
+        set
+        {
+            if (_selected != value)
+            {
+                _selected = value;
+                OnPropertyChanged(nameof(IsSelected));
+            }
+        }
+    }
 
     /// <summary>True, wenn ein Gerätelabel vorliegt (dann zeigt die Zeile den Paketnamen zusätzlich darunter).</summary>
     public bool HasLabel => !string.IsNullOrWhiteSpace(_displayName);

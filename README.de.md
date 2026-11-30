@@ -36,6 +36,7 @@ code-signiert, daher kann Windows beim ersten Start eine Warnung anzeigen.
 - Installierte Apps (System und Benutzer) mit Größe und Status auflisten
 - Pakete anhand echter Signale als sicher / vorsichtig / kritisch einstufen (kein Raten)
 - Apps umkehrbar entfernen oder deaktivieren
+- Mehrere Apps einer Kategorie markieren und eine Sammelaktion (deaktivieren, deinstallieren, aktivieren, entfernen) auf alle auf einmal anwenden
 - Entfernte Apps wiederherstellen oder alle Änderungen einer Sitzung rückgängig machen
 - Die Liste exportieren (HTML / CSV / Markdown)
 - ADB automatisch erkennen; bei Fehlen mit einem Klick herunterladen

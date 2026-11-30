@@ -93,6 +93,7 @@ public static class Strings
     public static string PackageCountFilteredFormat => Get(nameof(PackageCountFilteredFormat));
     public static string ColumnPackage => Get(nameof(ColumnPackage));
     public static string ColumnIcon => Get(nameof(ColumnIcon));
+    public static string ColumnSelect => Get(nameof(ColumnSelect));
     public static string PackageLoadIconHint => Get(nameof(PackageLoadIconHint));
     public static string ColumnKind => Get(nameof(ColumnKind));
     public static string ColumnStatus => Get(nameof(ColumnStatus));
@@ -167,6 +168,17 @@ public static class Strings
     public static string ActionConfirmPermanentNote => Get(nameof(ActionConfirmPermanentNote));
     public static string ActionConfirmPurgeWarning => Get(nameof(ActionConfirmPurgeWarning));
     public static string ActionConfirmTypeLabel => Get(nameof(ActionConfirmTypeLabel));
+
+    public static string BatchSelectedFormat => Get(nameof(BatchSelectedFormat));
+    public static string BatchSelectAllButton => Get(nameof(BatchSelectAllButton));
+    public static string BatchClearButton => Get(nameof(BatchClearButton));
+    public static string BatchActionButton => Get(nameof(BatchActionButton));
+    public static string ActionConfirmBatchSummaryFormat => Get(nameof(ActionConfirmBatchSummaryFormat));
+    public static string ActionConfirmBatchTypeLabel => Get(nameof(ActionConfirmBatchTypeLabel));
+    public static string ActionConfirmBatchTypeWarning => Get(nameof(ActionConfirmBatchTypeWarning));
+    public static string StatusBatchActionRunningFormat => Get(nameof(StatusBatchActionRunningFormat));
+    public static string StatusBatchActionDoneFormat => Get(nameof(StatusBatchActionDoneFormat));
+    public static string StatusBatchNothingToDo => Get(nameof(StatusBatchNothingToDo));
 
     public static string RollbackButton => Get(nameof(RollbackButton));
     public static string RollbackSummaryFormat => Get(nameof(RollbackSummaryFormat));
