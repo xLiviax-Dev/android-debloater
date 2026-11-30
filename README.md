@@ -59,3 +59,9 @@ Use at your own risk: removing the wrong package can break your device
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+## Support
+
+If this tool saved you some time or you enjoy using it, consider buying me a coffee!
+
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20me-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/DEIN_NAME)
